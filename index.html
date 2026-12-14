@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827"><title>Grand Line Idle — Fan Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-locked">
+<div id="mainMenu" class="menu-overlay">
+  <section class="menu-card"><p class="eyebrow">A GRAND LINE FAN GAME</p><h1>☠ Grand Line Idle</h1><p class="muted">Choose how you want to set sail.</p>
+    <div class="menu-actions"><button id="newGameButton" class="primary-button">🆕 New Game</button><button id="loadGameButton" class="upgrade-button">📂 Load Browser Save</button><button id="showSaveCodeButton" class="upgrade-button">🔑 Load with Save Code</button><button id="menuLeaderboardButton" class="upgrade-button">🏆 Leaderboards</button></div>
+    <div id="saveCodePanel" class="save-code-panel hidden"><label for="saveCodeInput">Paste your save code</label><textarea id="saveCodeInput" rows="4" placeholder="Paste your copied save code here"></textarea><button id="loadCodeButton" class="primary-button">Load Save Code</button></div>
+    <p id="menuStatus" class="message" aria-live="polite">Your adventure awaits.</p>
+    <div id="menuLeaderboard" class="menu-leaderboard hidden"><h2>Local Leaderboards</h2><p class="muted compact">Scores saved in this browser only. They are not shared online.</p><div id="leaderboardTables"></div></div>
+  </section>
+</div>
+<header class="topbar"><div><p class="eyebrow">A GRAND LINE FAN GAME</p><h1>☠ Grand Line Idle</h1></div>
+  <div class="header-right"><div class="player-profile"><span>🏴‍☠️ <strong id="playerNameDisplay">Unnamed pirate</strong></span><div class="profile-edit"><input id="playerNameInput" maxlength="20" placeholder="Choose player name" aria-label="Player name"><button id="savePlayerName" type="button">Save name</button></div><small id="playerStatus">Player name is saved in this browser.</small></div><div class="header-game-actions"><button id="saveGameButton" class="profile-save">💾 Save Game</button><button id="menuButton" class="profile-save">☰ Main Menu</button></div><div class="wallet"><span>฿</span><strong id="money">0</strong><small>Berries</small></div></div>
+</header>
+<main>
+  <div class="top-game-layout">
+    <div class="top-game-main">
+      <section class="stats-grid">
+        <article class="stat"><span>💰 Income / sec</span><strong id="income">0</strong></article>
+        <article class="stat"><span>🎲 Luck</span><strong id="luck">1.00×</strong></article>
+        <article class="stat"><span>👥 Earning crew</span><strong id="crewCount">0 / 3</strong></article>
+        <article class="stat"><span>📦 Storage used</span><strong id="ownedCount">0 / 20</strong></article>
+      </section>
+      <section class="panel roll-panel">
+        <div class="section-heading"><div><p class="eyebrow">SET SAIL</p><h2>Recruit a character</h2></div><span class="pill">Expandable storage</span></div>
+        <p class="muted">Roll for a crewmate. Characters stay in your collection unless you sell them. The full TV anime + movie catalogue loads when online.</p>
+        <button id="rollButton" class="primary-button">🎲 Roll character <span id="rollCost">100 ฿</span></button>
+        <p id="storageStatus" class="muted compact">Storage: 0 / 50 characters · No storage limit</p><p id="luckEvent" class="luck-event" aria-live="polite">Next luck event loading…</p>
+        <p id="rollMessage" class="message" aria-live="polite">Your next adventure starts here.</p>
+        <div class="odds"><span>Common · Rare · Epic · Legendary · Secret · Mythical · Divine · Transcendent · Ultra Rare</span><span>Luck improves higher-tier odds.</span></div>
+      </section>
+    </div>
+    <section class="panel upgrades-panel">
+      <div class="section-heading"><div><p class="eyebrow">TRAIN YOUR CREW</p><h2>Upgrades</h2></div></div>
+      <div class="upgrade-grid">
+        <article class="upgrade-card"><div class="upgrade-icon">🍀</div><div class="upgrade-copy"><h3>Better luck</h3><p>Improves your odds of recruiting powerful rarities.</p><small id="luckLevel">Level 0</small></div><button id="luckUpgrade" class="upgrade-button">Upgrade</button></article>
+        <article class="upgrade-card"><div class="upgrade-icon">⚓</div><div class="upgrade-copy"><h3>More earning slots</h3><p>Start with 3 earning slots and upgrade one at a time, up to 13 total.</p><small id="slotLevel">Level 0</small></div><button id="slotUpgrade" class="upgrade-button">Upgrade</button></article>
+        <article class="upgrade-card"><div class="upgrade-icon">💼</div><div class="upgrade-copy"><h3>Business skills</h3><p>Increase income from every active character.</p><small id="businessLevel">Level 0</small></div><button id="businessUpgrade" class="upgrade-button">Upgrade</button></article>
+        <article class="upgrade-card storage-upgrade"><div class="upgrade-icon">📦</div><div class="upgrade-copy"><h3>Storage expansion</h3><p>Add 10 collection spaces. Starts at 1,000,000 Berries and gets more expensive each time. No maximum storage limit.</p><small id="storageLevel">Level 0 · 50 spaces</small></div><button id="storageUpgrade" class="upgrade-button">Upgrade · 1,000,000 ฿</button></article>
+      </div>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Character storage</h2></div><span class="pill">Expandable collection</span></div>
+    <p class="muted">Only characters assigned to your earning crew generate Berries. Pick and change your crew whenever you like.</p>
+    <div class="collection-actions"><button id="equipBestButton" type="button" class="upgrade-button">⭐ Equip best characters</button><button id="multiSellButton" type="button" class="upgrade-button">🪙 Sell selected characters</button></div><div class="toolbar"><input id="searchInput" type="search" placeholder="Search characters…" aria-label="Search characters">
+      <select id="filterSelect" aria-label="Filter by rarity"><option value="all">All rarities</option><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Secret</option><option>Mythical</option><option>Divine</option><option>Transcendent</option><option>Ultra Rare</option></select>
+      <select id="sortSelect" aria-label="Sort characters"><option value="newest">Newest first</option><option value="income">Highest income</option><option value="power">Highest power</option><option value="name">Name A–Z</option></select></div>
+    <div id="collection" class="character-grid"></div><p id="emptyMessage" class="empty hidden">No characters match your search.</p>
+  </section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">DISCOVERY LOG</p><h2>Character index</h2></div><span class="pill" id="discoveryCount">0 / 0 discovered</span></div>
+    <p class="muted">The index includes named characters from the TV anime (including anime-only arcs) and theatrical One Piece movies. Choose a rarity to browse that tier. Power scores are estimated fan-game values, not official rankings.</p><div id="indexRarityButtons" class="index-rarity-buttons" aria-label="Filter character index by rarity"></div><p id="catalogueStatus" class="message" aria-live="polite">Loading character catalogue…</p><p id="catalogueCount" class="muted compact">20 starter characters available</p><div id="indexGrid" class="index-grid"></div>
+  </section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">DAILY ADVENTURES</p><h2>Quests & daily reward</h2></div><span class="pill" id="questDate">Today's tasks</span></div>
+    <div class="daily-row"><div><h3>🎁 Daily treasure</h3><p class="muted compact">Claim a Berry bonus once per day. Your streak increases the reward.</p><small id="streakText">Streak: 0 days</small></div><button id="dailyClaim" class="upgrade-button">Claim reward</button></div>
+    <div id="questList" class="quest-list"></div>
+  </section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">TEST YOUR CREW</p><h2>Boss battles & raids</h2></div><span class="pill">Crew power challenge</span></div>
+    <p class="muted">Send your selected earning crew into battle. A stronger crew has a better chance of defeating powerful bosses.</p>
+    <div id="bossGrid" class="boss-grid"></div><p id="battleMessage" class="message" aria-live="polite">Choose a boss to challenge.</p>
+  </section>
+  <section class="panel rebirth-panel"><div class="section-heading"><div><p class="eyebrow">LEGENDARY RESET</p><h2>Rebirth</h2></div><span class="pill">Permanent bonus</span></div>
+    <p class="muted">A full reset: Berries, characters, storage upgrades, crew slots, quests and boss progress are cleared. Your player name stays saved, and permanent luck increases by 0.10× each rebirth.</p>
+    <p id="rebirthPerks" class="muted compact">Each rebirth permanently increases luck by 0.10×.</p><div class="rebirth-row"><div><strong id="rebirthBonus">Income bonus: 1.00×</strong><small id="rebirthRequirement">Requirement: 1,000,000 ฿</small></div><button id="rebirthButton" class="upgrade-button">Rebirth</button></div>
+  </section>
+  <div id="rollReveal" class="roll-reveal" aria-hidden="true" role="dialog" aria-label="High rarity character reveal">
+    <div class="reveal-card"><div class="reveal-burst"></div><p class="eyebrow">A POWERFUL RECRUIT!</p><div id="revealIcon" class="reveal-icon">🏴‍☠️</div><p id="revealRarity" class="reveal-rarity">Legendary</p><h2 id="revealName">Character</h2><p id="revealPower" class="reveal-power">Power rating</p><button id="revealClose" class="primary-button">Continue</button></div>
+  </div>
+  <footer>Fan-made, non-commercial browser game. Not affiliated with or endorsed by the creators or rights holders of One Piece. Original CSS character portraits are stylised fan-game representations, not official artwork.</footer>
+</main><div id="saveCodeModal" class="menu-overlay hidden"><section class="menu-card save-modal"><button id="closeSaveCode" class="modal-close">✕</button><h2>Save Code</h2><p class="muted">Copy this code and keep it somewhere safe. You can paste it into Load with Save Code on the main menu.</p><textarea id="generatedSaveCode" rows="6" readonly></textarea><button id="copySaveCodeButton" class="primary-button">Copy Save Code</button><p id="copyStatus" class="muted compact"></p></section></div>
+<script src="game.js"></script>
+</body></html>
